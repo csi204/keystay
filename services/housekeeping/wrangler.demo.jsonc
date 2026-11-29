@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-housekeeping",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db_housekeeping_demo",
+      "database_id": "e197224f-0f14-4bb8-9254-6521aab3d115"
+    }
+  ],
+  "services": [
+    {
+      "binding": "ROOM_INVENTORY_SERVICE",
+      "service": "keystay-demo-room-inventory"
+    },
+    {
+      "binding": "REPORT_ANALYTICS_SERVICE",
+      "service": "keystay-demo-report-analytics"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

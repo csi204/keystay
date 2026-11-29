@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-reservation",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db_reservation_demo",
+      "database_id": "733da012-4fca-449b-904f-1069b491f1c7"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 19 * * *"
+    ]
+  },
+  "services": [
+    {
+      "binding": "ROOM_INVENTORY_SERVICE",
+      "service": "keystay-demo-room-inventory"
+    },
+    {
+      "binding": "HOUSEKEEPING_SERVICE",
+      "service": "keystay-demo-housekeeping"
+    },
+    {
+      "binding": "BILLING_SERVICE",
+      "service": "keystay-demo-billing"
+    },
+    {
+      "binding": "REPORT_ANALYTICS_SERVICE",
+      "service": "keystay-demo-report-analytics"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

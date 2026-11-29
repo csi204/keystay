@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-report-analytics",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db_report_demo",
+      "database_id": "1792e1b3-8f06-40ef-b0e3-d7bd77a6c025"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

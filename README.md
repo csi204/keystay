@@ -9,6 +9,19 @@
 
 ---
 
+## 🔐 บัญชีทดสอบระบบ (Test / Demo Accounts)
+
+- **Live** (`VITE_DEMO_MODE=false`): ซ่อนปุ่ม Fast Login บนหน้า `/login` — กรอกบัญชีด้านล่างเพื่อทดสอบ
+- **Demo** (`VITE_DEMO_MODE=true`): มีป้าย `DEMO` + ปุ่ม Fast Login 1 คลิกครบทุกบทบาท บนฐานข้อมูล D1 แยกต่างหาก
+
+| Role | Email | Password | Portal |
+|---|---|---|---|
+| **Owner / Admin** | `owner@keystay.com` | `Keystay@2026` | `/admin/dashboard` |
+| **Front Desk & Cashier** | `frontdesk@keystay.com` | `Keystay@2026` | `/front-desk/room-matrix` |
+| **Housekeeping** | `housekeeping@keystay.com` | `Keystay@2026` | `/housekeeping` |
+
+---
+
 ## 🤖 สำหรับ AI Assistant — อ่านก่อนเริ่มงานทุกครั้ง
 
 > ไฟล์นี้ (`README.md`) คือเอกสาร Spec ภาพรวมของโปรเจกต์ **อย่าเริ่มเขียนโค้ดหรือแก้ไขอะไรจากไฟล์นี้โดยตรง** ให้ไปอ่านไฟล์ใน `docs/` ก่อนเสมอ

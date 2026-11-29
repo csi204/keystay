@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-auth-user",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db_auth_user_demo",
+      "database_id": "694b7434-6884-4320-809e-261986d3ffc9"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "63e64d47b8af4c789a6a9f8413f004fd"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

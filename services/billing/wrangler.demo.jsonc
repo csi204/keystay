@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-billing",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db_billing_demo",
+      "database_id": "ab6de1ff-2abb-4e7c-90e0-a90e86c3baf1"
+    }
+  ],
+  "services": [
+    {
+      "binding": "REPORT_ANALYTICS_SERVICE",
+      "service": "keystay-demo-report-analytics"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

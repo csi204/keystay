@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-api-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "services": [
+    {
+      "binding": "AUTH_USER_SERVICE",
+      "service": "keystay-demo-auth-user"
+    },
+    {
+      "binding": "ROOM_INVENTORY_SERVICE",
+      "service": "keystay-demo-room-inventory"
+    },
+    {
+      "binding": "RESERVATION_SERVICE",
+      "service": "keystay-demo-reservation"
+    },
+    {
+      "binding": "HOUSEKEEPING_SERVICE",
+      "service": "keystay-demo-housekeeping"
+    },
+    {
+      "binding": "BILLING_SERVICE",
+      "service": "keystay-demo-billing"
+    },
+    {
+      "binding": "REPORT_ANALYTICS_SERVICE",
+      "service": "keystay-demo-report-analytics"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

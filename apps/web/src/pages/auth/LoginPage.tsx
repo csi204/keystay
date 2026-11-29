@@ -5,6 +5,8 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { apiUrl, setAuthSession } from '@/lib/api';
 
+const IS_DEMO = import.meta.env.VITE_DEMO_MODE === 'true';
+
 export interface AuthUser {
   id: string;
   email: string;
@@ -198,8 +200,19 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
       {/* Main Login Card */}
       <div className="w-full max-w-[380px] bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.06)] p-6 sm:p-7">
         <div className="text-center mb-5">
-          <h1 className="text-lg font-bold tracking-tight text-slate-900">เข้าสู่ระบบ</h1>
-          <p className="text-xs text-slate-500 mt-0.5">ระบบจัดการโรงแรม (ENTERPRISE)</p>
+          <h1 className="text-lg font-bold tracking-tight text-slate-900">
+            เข้าสู่ระบบ
+            {IS_DEMO && (
+              <span className="ml-2 inline-block align-middle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                DEMO
+              </span>
+            )}
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            {IS_DEMO
+              ? 'โหมดเดโม — ฐานข้อมูลแยกสำหรับทดลองใช้งานทุกบทบาท'
+              : 'ระบบจัดการโรงแรม (ENTERPRISE)'}
+          </p>
         </div>
 
         <form noValidate onSubmit={handleLogin} className="space-y-4">
@@ -285,13 +298,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
         </form>
 
         {/* =========================================================================
-            FAST LOGIN (DEMO ACCOUNTS) — กล่องช่วยเหลือสำหรับทดสอบ
-            คลิกแล้ว auto-fill เพื่อความสะดวก ลบออกได้ง่ายเมื่อขึ้น Production
+            FAST LOGIN (DEMO ACCOUNTS) — แสดงเฉพาะเมื่อ VITE_DEMO_MODE=true
             ========================================================================= */}
+        {IS_DEMO && (
         <div className="mt-5 pt-4 border-t border-slate-100">
           <div className="flex items-center justify-between text-[10px] text-slate-400 font-semibold uppercase tracking-wider mb-2">
             <span>FAST LOGIN (DEMO ACCOUNTS)</span>
-            <span className="font-mono text-[9px] text-slate-400">DEV HELPER</span>
+            <span className="font-mono text-[9px] text-amber-600">DEMO MODE</span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-[11px]">
             <button
@@ -336,6 +349,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
             คลิกที่ปุ่มเพื่อเข้าใช้งานในฐานะบทบาทนั้นๆ ได้ทันที 1-Click
           </div>
         </div>
+        )}
       </div>
 
       {/* Sub Footer Info */}

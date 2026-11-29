@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keystay-demo-room-inventory",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-21",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db_room_demo",
+      "database_id": "c1567a11-7f82-4320-81ed-215aa3da2575"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}
