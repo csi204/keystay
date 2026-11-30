@@ -41,6 +41,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:3000',
   'https://keystay-web.khetsophon-ain.workers.dev',
+  'https://keystay-demo-web.cafe-translate.workers.dev',
 ];
 
 app.use('*', cors({
