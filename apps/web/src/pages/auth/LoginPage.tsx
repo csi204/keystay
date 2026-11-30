@@ -301,7 +301,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
             FAST LOGIN (DEMO ACCOUNTS) — แสดงเฉพาะเมื่อ VITE_DEMO_MODE=true
             ========================================================================= */}
         {IS_DEMO && (
-        <div className="mt-5 pt-4 border-t border-slate-100">
+        <div data-tour="fast-login" className="mt-5 pt-4 border-t border-slate-100">
           <div className="flex items-center justify-between text-[10px] text-slate-400 font-semibold uppercase tracking-wider mb-2">
             <span>FAST LOGIN (DEMO ACCOUNTS)</span>
             <span className="font-mono text-[9px] text-amber-600">DEMO MODE</span>

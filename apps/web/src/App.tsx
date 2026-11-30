@@ -9,6 +9,7 @@ import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
 import { NotFound404Page } from './pages/auth/NotFound404Page';
 import { SplashScreen } from './components/common/SplashScreen';
+import { DemoTour } from './components/common/DemoTour';
 import { Logo } from './components/common/Logo';
 import { ShieldCheck, LogOut, KeyRound, UserCheck } from 'lucide-react';
 
@@ -370,6 +371,7 @@ export const App: React.FC = () => {
           <Route path="*" element={<NotFound404Page />} />
         </Routes>
           </React.Suspense>
+          {import.meta.env.VITE_DEMO_MODE === 'true' && <DemoTour />}
         </BrowserRouter>
         </ThemeProvider>
       </I18nProvider>
