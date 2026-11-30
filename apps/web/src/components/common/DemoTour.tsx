@@ -3,7 +3,7 @@ import 'driver.js/dist/driver.css';
 import { Compass, Play, X } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { clearAuthSession, getAuthRole } from '@/lib/api';
+import { clearAuthSession, getAuthRole, getAuthToken } from '@/lib/api';
 
 type TourLang = 'th' | 'en';
 type BiText = { th: string; en: string };
@@ -345,7 +345,7 @@ export const DemoTour: React.FC = () => {
   const navigate = useNavigate();
   const [lang, setLang] = useState<TourLang>(getInitialLang);
   const [menuOpen, setMenuOpen] = useState(false);
-  const currentRole = getAuthRole();
+  const currentRole = getAuthToken() ? getAuthRole() : null;
   const [activeTab, setActiveTab] = useState<RoleTab>(() =>
     currentRole === 'owner' || currentRole === 'front_desk' || currentRole === 'housekeeping'
       ? currentRole
@@ -397,7 +397,7 @@ export const DemoTour: React.FC = () => {
     (flowId: string, overrideLang?: TourLang, startIndex = 0) => {
       const flow = FLOWS.find((f) => f.id === flowId) ?? FLOWS[0];
       const useLang = overrideLang ?? lang;
-      const role = getAuthRole();
+      const role = getAuthToken() ? getAuthRole() : null;
 
       // Cross-role switch: store pending flow, jump to /login, spotlight that role's Fast Login button
       if (flow.role !== 'login' && role !== flow.role) {
@@ -478,7 +478,7 @@ export const DemoTour: React.FC = () => {
   };
 
   useEffect(() => {
-    const role = getAuthRole();
+    const role = getAuthToken() ? getAuthRole() : null;
     if (role === 'owner' || role === 'front_desk' || role === 'housekeeping') {
       setActiveTab(role);
     }
