@@ -309,6 +309,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
           <div className="grid grid-cols-3 gap-2 text-[11px]">
             <button
               type="button"
+              data-tour-role="owner"
               disabled={isLoading}
               onClick={() => handleFastLogin('owner', 'owner@keystay.com')}
               className="group px-1.5 py-2 rounded-md border border-slate-200 hover:border-slate-300 bg-slate-50/50 hover:bg-white text-left transition-all cursor-pointer hover:shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-400"
@@ -321,6 +322,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
             </button>
             <button
               type="button"
+              data-tour-role="front_desk"
               disabled={isLoading}
               onClick={() => handleFastLogin('front_desk', 'frontdesk@keystay.com')}
               className="group px-1.5 py-2 rounded-md border border-slate-200 hover:border-slate-300 bg-slate-50/50 hover:bg-white text-left transition-all cursor-pointer hover:shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-400"
@@ -333,6 +335,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialFailed = false }) =
             </button>
             <button
               type="button"
+              data-tour-role="housekeeping"
               disabled={isLoading}
               onClick={() => handleFastLogin('housekeeping', 'housekeeping@keystay.com')}
               className="group px-1.5 py-2 rounded-md border border-slate-200 hover:border-slate-300 bg-slate-50/50 hover:bg-white text-left transition-all cursor-pointer hover:shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-400"
